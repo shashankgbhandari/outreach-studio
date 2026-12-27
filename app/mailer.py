@@ -26,6 +26,9 @@ def validate_email_deliverability(recipient_email: str) -> tuple[bool, str]:
     except OSError:
         return False, "The email domain could not be found in DNS."
 
+    if domain in {"gmail.com", "googlemail.com"}:
+        return True, ""
+
     try:
         lookup = subprocess.run(
             ["nslookup", "-type=mx", domain],
